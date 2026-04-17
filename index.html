@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le basi dell'investimento — Guida per giovani investitori</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #FDFAF5;
+    --color-text: #2C2416;
+    --color-text-light: #6B5D4F;
+    --color-accent: #C06014;
+    --color-accent-light: #F0D9C4;
+    --color-accent-dark: #8B3E00;
+    --color-green: #2E7D4F;
+    --color-green-light: #D4EDDA;
+    --color-red: #A63D2F;
+    --color-red-light: #F5D5D0;
+    --color-blue: #2B5F8A;
+    --color-blue-light: #D6E8F5;
+    --color-card: #FFFFFF;
+    --color-border: #E8DFD3;
+    --color-highlight: #FFF8E1;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --max-width: 780px;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(160deg, #2C2416 0%, #4A3728 50%, #6B4D35 100%);
+    color: #FDFAF5;
+    padding: 80px 24px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; max-width: var(--max-width); margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+    border: 1px solid rgba(240,217,196,0.3);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 18px;
+    font-optical-sizing: auto;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: rgba(253,250,245,0.75);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* ── NAV / TOC ── */
+  .toc-wrapper {
+    max-width: var(--max-width);
+    margin: -36px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .toc {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    box-shadow: 0 4px 24px rgba(44,36,22,0.08);
+  }
+  .toc h2 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    margin-bottom: 18px;
+  }
+  .toc-parts { list-style: none; }
+  .toc-parts > li { margin-bottom: 16px; }
+  .toc-part-title {
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    margin-bottom: 6px;
+  }
+  .toc-items { list-style: none; }
+  .toc-items li { margin-bottom: 3px; }
+  .toc-items a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    border-bottom: 1px solid transparent;
+  }
+  .toc-items a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent-light);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Part headers */
+  .part-header {
+    margin: 64px 0 36px;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+  .part-header::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .part-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .part-header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    position: relative;
+  }
+  .part-header:first-of-type { margin-top: 40px; }
+
+  /* Section */
+  .section {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-number {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .section h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .section p { margin-bottom: 14px; }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--color-highlight);
+    border-left: 4px solid var(--color-accent);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 20px 0;
+    font-size: 0.95rem;
+  }
+  .highlight strong { color: var(--color-accent-dark); }
+
+  /* Key concept */
+  .concetto-chiave {
+    background: var(--color-blue-light);
+    border-left: 4px solid var(--color-blue);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 20px 0;
+    font-size: 0.95rem;
+  }
+  .concetto-chiave strong { color: var(--color-blue); }
+
+  /* Activity */
+  .attivita {
+    background: var(--color-green-light);
+    border-left: 4px solid var(--color-green);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 20px 0;
+    font-size: 0.95rem;
+  }
+  .attivita strong { color: var(--color-green); }
+
+  /* Video embed */
+  .video-box {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 22px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .video-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #FF0000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-icon svg { width: 18px; height: 18px; fill: #fff; }
+  .video-info { flex: 1; }
+  .video-info .video-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    margin-bottom: 4px;
+  }
+  .video-info a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--color-border);
+    transition: all 0.2s;
+  }
+  .video-info a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+  .video-info .video-channel {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    margin-top: 2px;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-wrapper {
+    background: var(--color-card);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin: 40px 0 56px;
+    box-shadow: 0 2px 16px rgba(44,36,22,0.05);
+  }
+  .quiz-wrapper h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 24px;
+  }
+  .quiz-question {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .quiz-question:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .quiz-question p {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.97rem;
+  }
+  .quiz-options { list-style: none; }
+  .quiz-options li {
+    margin-bottom: 6px;
+  }
+  .quiz-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .quiz-options label:hover {
+    background: var(--color-highlight);
+    border-color: var(--color-accent-light);
+  }
+  .quiz-options input[type="radio"] {
+    margin-top: 4px;
+    flex-shrink: 0;
+    accent-color: var(--color-accent);
+  }
+  .quiz-btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--color-accent);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s;
+  }
+  .quiz-btn:hover { background: var(--color-accent-dark); }
+  .quiz-result {
+    margin-top: 20px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-result.correct {
+    background: var(--color-green-light);
+    border: 1px solid var(--color-green);
+    color: #1B4D30;
+    display: block;
+  }
+  .quiz-result.partial {
+    background: var(--color-highlight);
+    border: 1px solid var(--color-accent);
+    color: var(--color-text);
+    display: block;
+  }
+  .quiz-result.wrong {
+    background: var(--color-red-light);
+    border: 1px solid var(--color-red);
+    color: #6B2520;
+    display: block;
+  }
+  .feedback-item {
+    margin-bottom: 10px;
+    padding-left: 22px;
+    position: relative;
+  }
+  .feedback-item::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1rem;
+  }
+  .feedback-item.ok::before { content: '✓'; color: var(--color-green); font-weight: 700; }
+  .feedback-item.no::before { content: '✗'; color: var(--color-red); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    border-top: 1px solid var(--color-border);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  footer a { color: var(--color-accent); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 56px 20px 50px; }
+    .toc { padding: 24px 22px; }
+    main { padding: 32px 18px 60px; }
+    .part-header { padding: 22px 24px; }
+    .quiz-wrapper { padding: 22px 20px; }
+    .video-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Per Niccolò</div>
+    <h1>Le basi dell'investimento</h1>
+    <p>Una guida per capire come funzionano i mercati, perché i prezzi oscillano, e come far crescere il proprio denaro nel tempo.</p>
+  </div>
+</header>
+
+<!-- ═══════════════════ INDICE ═══════════════════ -->
+<div class="toc-wrapper">
+  <nav class="toc">
+    <h2>Indice dei temi</h2>
+    <ol class="toc-parts">
+      <li>
+        <div class="toc-part-title">Parte 1 — Prima di comprare</div>
+        <ol class="toc-items">
+          <li><a href="#s1">1. Cos'è un'azienda e cosa significa possederne un pezzo</a></li>
+          <li><a href="#s2">2. Come fa un'azienda a guadagnare</a></li>
+          <li><a href="#s3">3. Cos'è il mercato azionario e perché esiste</a></li>
+          <li><a href="#s4">4. Cos'è il prezzo e cosa lo muove</a></li>
+          <li><a href="#s5">5. L'interesse composto</a></li>
+        </ol>
+      </li>
+      <li>
+        <div class="toc-part-title">Parte 2 — Al momento dell'acquisto</div>
+        <ol class="toc-items">
+          <li><a href="#s6">6. Azioni singole e ETF</a></li>
+          <li><a href="#s7">7. La diversificazione</a></li>
+          <li><a href="#s8">8. Come si compra un'azione</a></li>
+        </ol>
+      </li>
+      <li>
+        <div class="toc-part-title">Parte 3 — Dopo l'acquisto</div>
+        <ol class="toc-items">
+          <li><a href="#s9">9. Perché i prezzi oscillano</a></li>
+          <li><a href="#s10">10. Rischio e volatilità</a></li>
+          <li><a href="#s11">11. Gli errori tipici dell'investitore</a></li>
+          <li><a href="#s12">12. I costi contano</a></li>
+        </ol>
+      </li>
+      <li>
+        <div class="toc-part-title">Parte 4 — Il metodo</div>
+        <ol class="toc-items">
+          <li><a href="#s13">13. Il diario delle decisioni</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ═══════════════════ CONTENUTO ═══════════════════ -->
+<main>
+
+<!-- ─────────── PARTE 1 ─────────── -->
+<div class="part-header" id="p1">
+  <h2>Parte 1 — Prima di comprare</h2>
+  <p>I concetti fondamentali da capire prima di investire anche un solo franco.</p>
+</div>
+
+<!-- 1 -->
+<section class="section" id="s1">
+  <div class="section-number">1</div>
+  <h3>Cos'è un'azienda e cosa significa possederne un pezzo</h3>
+  <p>Un'azione non è un numero che lampeggia su uno schermo. È un pezzo di proprietà di un'azienda vera, con persone che ci lavorano, prodotti che vengono venduti e clienti in tutto il mondo.</p>
+  <p>Quando compri un'azione di Nintendo, possiedi un pezzettino microscopico dell'azienda. Un pezzettino di ogni Switch venduta, di ogni gioco di Mario, di ogni Pokémon scaricato. Se l'azienda va bene e guadagna di più, la tua fettina di torta vale di più. Se va male, vale di meno.</p>
+
+  <div class="concetto-chiave">
+    <strong>Concetto chiave:</strong> Un'azione = un pezzo di proprietà di un'azienda reale. Non è un biglietto della lotteria, non è una scommessa. È come comprare un mattone di un palazzo che produce affitti.
+  </div>
+
+  <p>Le aziende vendono pezzi di sé stesse perché hanno bisogno di soldi per crescere — costruire nuove fabbriche, assumere persone, sviluppare nuovi prodotti. In cambio, chi compra le azioni partecipa ai guadagni futuri dell'azienda.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=p7HKvqRI_Bo" target="_blank">Stocks and bonds — Khan Academy (Finance & Capital Markets)</a>
+      <div class="video-channel">Khan Academy · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="section" id="s2">
+  <div class="section-number">2</div>
+  <h3>Come fa un'azienda a guadagnare</h3>
+  <p>Ogni azienda funziona in modo semplice: vende qualcosa (i <em>ricavi</em>), spende dei soldi per produrre e per pagare i dipendenti (i <em>costi</em>), e quello che avanza è il <em>profitto</em>. Se un'azienda incassa 100 e spende 80, il profitto è 20.</p>
+  <p>Se il profitto cresce anno dopo anno, l'azienda vale di più. Se il profitto diminuisce o scompare, l'azienda ha un problema e il suo prezzo in borsa probabilmente scenderà.</p>
+
+  <div class="attivita">
+    <strong>Attività pratica:</strong> Cerca su Google "Apple annual revenue" e guarda quanti miliardi di dollari guadagna Apple in un anno. Poi cerca "Apple net income" e vedi quanto resta dopo tutti i costi. Il rapporto tra le due cifre ti dice quanto è efficiente l'azienda.
+  </div>
+
+  <p>Non serve diventare esperti di bilanci aziendali. Ma capire che dietro ogni azione c'è un'azienda che deve guadagnare per avere valore è il primo passo per distinguere un investimento da una scommessa.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=WEDIj9JBTC8" target="_blank">How do companies actually make money? — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="section" id="s3">
+  <div class="section-number">3</div>
+  <h3>Cos'è il mercato azionario e perché esiste</h3>
+  <p>La borsa è semplicemente un luogo (oggi digitale) dove chi possiede azioni può venderle e chi le vuole può comprarle. Funziona come un mercato rionale: ci sono bancarelle (le aziende quotate), venditori, compratori, e i prezzi cambiano continuamente in base alla domanda e all'offerta.</p>
+  <p>Se molte persone vogliono comprare le azioni di un'azienda, il prezzo sale. Se molte persone vogliono venderle, il prezzo scende. È la stessa logica delle figurine rare: più gente le cerca, più valgono.</p>
+
+  <div class="concetto-chiave">
+    <strong>Concetto chiave:</strong> La borsa non "crea" valore — è semplicemente il posto dove compratori e venditori si incontrano. Il valore lo crea l'azienda sottostante, con i suoi prodotti e i suoi profitti.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=F3QpgXBtDeo" target="_blank">How does the stock market work? — TED-Ed (Oliver Elfenbaum)</a>
+      <div class="video-channel">TED-Ed · In inglese con sottotitoli italiani</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="section" id="s4">
+  <div class="section-number">4</div>
+  <h3>Cos'è il prezzo e cosa lo muove</h3>
+  <p>Ecco una delle lezioni più importanti di tutta la finanza: il <em>prezzo</em> di un'azione e il suo <em>valore reale</em> non sono la stessa cosa.</p>
+  <p>Il prezzo è quello che qualcuno è disposto a pagare <em>oggi</em>. A volte le persone sono entusiaste e pagano troppo. Altre volte hanno paura e vendono a prezzi bassissimi. In entrambi i casi, l'azienda sottostante non è cambiata — è cambiato solo l'umore delle persone.</p>
+
+  <div class="highlight">
+    <strong>L'analogia della pizza:</strong> Immagina una pizzeria che vende 100 pizze al giorno e guadagna bene. Un giorno, un giornale scrive che la pizza fa male. La gente smette di comprare e il proprietario potrebbe vendere la pizzeria per poco. Ma se la pizza in realtà è buona e la notizia è sbagliata, la pizzeria continuerà a vendere 100 pizze al giorno. Chi l'ha comprata "a sconto" ha fatto un ottimo affare.
+  </div>
+
+  <p>Questa differenza tra prezzo e valore è il cuore del cosiddetto <em>value investing</em>, la filosofia di investimento resa famosa da Warren Buffett: comprare qualcosa per meno di quello che vale realmente.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=KfDB9e_cO4k" target="_blank">The Intelligent Investor — Riassunto animato — The Swedish Investor</a>
+      <div class="video-channel">The Swedish Investor · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="section" id="s5">
+  <div class="section-number">5</div>
+  <h3>L'interesse composto — la forza più potente della finanza</h3>
+  <p>Albert Einstein lo chiamava "l'ottava meraviglia del mondo". L'interesse composto significa che i tuoi guadagni generano altri guadagni, che a loro volta generano altri guadagni, e così via. È come una palla di neve che rotola: più rotola, più diventa grande, e più diventa grande, più cresce velocemente.</p>
+
+  <div class="attivita">
+    <strong>Esercizio con il calcolatore:</strong> Prendi 1'000 CHF e immagina che crescano del 7% all'anno.<br>
+    • Dopo 6 anni (i tuoi 18 anni): 1'501 CHF<br>
+    • Dopo 18 anni (i tuoi 30 anni): 3'380 CHF<br>
+    • Dopo 30 anni (i tuoi 42 anni): 7'612 CHF<br>
+    • Dopo 48 anni (i tuoi 60 anni): 25'729 CHF<br><br>
+    Senza mai aggiungere un franco! Il segreto è iniziare presto e non toccare nulla. Ogni anno in più conta moltissimo.
+  </div>
+
+  <p>La formula è semplice: <em>Capitale finale = Capitale iniziale × (1 + tasso)^anni</em>. Ma la vera magia non è nella formula — è nel tempo. Un investitore che comincia a 12 anni ha un vantaggio enorme su chi comincia a 30, anche se investe di meno.</p>
+
+  <div class="concetto-chiave">
+    <strong>La regola del 72:</strong> Per calcolare rapidamente in quanti anni il tuo capitale raddoppia, dividi 72 per il tasso di rendimento annuo. Con il 7%, 72 ÷ 7 ≈ 10 anni. Con il 10%, 72 ÷ 10 ≈ 7 anni.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=wf91rEGw88Q" target="_blank">Compound Interest Explained — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ PARTE 1 ── -->
+<div class="quiz-wrapper" id="quiz1">
+  <h3>🧪 Quiz — Parte 1</h3>
+
+  <div class="quiz-question">
+    <p>1. Cosa rappresenta un'azione?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q1_1" value="a"> Una scommessa sull'andamento della borsa</label></li>
+      <li><label><input type="radio" name="q1_1" value="b"> Un pezzo di proprietà di un'azienda</label></li>
+      <li><label><input type="radio" name="q1_1" value="c"> Un prestito che fai ad un'azienda</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. Se il prezzo di un'azione scende del 20%, ma l'azienda continua a guadagnare bene, cosa è successo?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q1_2" value="a"> L'azienda ha perso valore</label></li>
+      <li><label><input type="radio" name="q1_2" value="b"> Il mercato ha cambiato umore, ma l'azienda è la stessa</label></li>
+      <li><label><input type="radio" name="q1_2" value="c"> Bisogna vendere subito prima che scenda di più</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>3. Usando la regola del 72, in quanti anni raddoppiano 1'000 CHF al 6% annuo?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q1_3" value="a"> 6 anni</label></li>
+      <li><label><input type="radio" name="q1_3" value="b"> 12 anni</label></li>
+      <li><label><input type="radio" name="q1_3" value="c"> 72 anni</label></li>
+    </ul>
+  </div>
+
+  <button class="quiz-btn" onclick="checkQuiz('quiz1', {q1_1:'b', q1_2:'b', q1_3:'b'}, ['Un\'azione è un pezzo di proprietà di un\'azienda reale, non una scommessa né un prestito (quello sarebbe un\'obbligazione).', 'Il prezzo riflette l\'umore del mercato, non il valore reale dell\'azienda. Se l\'azienda guadagna bene, il prezzo alla lunga recupererà.', '72 ÷ 6 = 12 anni. La regola del 72 è un calcolo rapido per stimare il tempo di raddoppio.'])">Verifica le risposte</button>
+  <div class="quiz-result" id="quiz1-result"></div>
+</div>
+
+<!-- ─────────── PARTE 2 ─────────── -->
+<div class="part-header" id="p2">
+  <h2>Parte 2 — Al momento dell'acquisto</h2>
+  <p>Gli strumenti e le scelte pratiche per investire i tuoi primi 1'000 euro.</p>
+</div>
+
+<!-- 6 -->
+<section class="section" id="s6">
+  <div class="section-number">6</div>
+  <h3>Azioni singole e ETF: due modi diversi di investire</h3>
+  <p>Hai due scelte principali. La prima è comprare azioni di <em>singole aziende</em>: scegli un'azienda che ti piace — Apple, Nike, Nintendo — e ne compri un pezzo. Il tuo destino è legato a quell'azienda specifica.</p>
+  <p>La seconda è comprare un <em>ETF</em> (Exchange-Traded Fund), che è un "cestino" contenente centinaia o migliaia di azioni diverse. Un ETF sul mondo intero, come l'MSCI World, contiene oltre 1'400 aziende di 23 paesi. Con un solo acquisto possiedi un pezzettino di Apple, Nestlé, Toyota, LVMH e centinaia di altre aziende contemporaneamente.</p>
+
+  <div class="concetto-chiave">
+    <strong>La differenza fondamentale:</strong> con un'azione singola scommetti su un cavallo. Con un ETF scommetti che la corsa dei cavalli continuerà ad esistere. La seconda scommessa è molto più sicura.
+  </div>
+
+  <p>Nel nostro portafoglio useremo entrambi: un ETF come base solida e una o due azioni singole come esperimento educativo. Così potrai confrontare come si comportano nel tempo.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=OwpFBi-jZVg" target="_blank">What is an ETF? — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="section" id="s7">
+  <div class="section-number">7</div>
+  <h3>La diversificazione — non mettere tutte le uova in un cesto</h3>
+  <p>Immagina di avere 10 uova. Se le metti tutte nello stesso cestino e il cestino cade, le perdi tutte. Ma se le dividi in 10 cestini diversi, un cestino che cade ti costa solo un uovo.</p>
+  <p>La diversificazione in finanza funziona allo stesso modo. Se investi tutti i tuoi soldi in una sola azienda e quell'azienda va male, perdi tutto. Se li dividi tra centinaia di aziende (con un ETF), un'azienda che va male pesa quasi nulla sul totale.</p>
+
+  <div class="highlight">
+    <strong>Un fatto storico:</strong> Nel 2001, Enron era una delle aziende più grandi d'America. Migliaia di dipendenti avevano investito tutti i loro risparmi nelle azioni Enron. Quando l'azienda è fallita per frode, hanno perso tutto — sia il lavoro sia i risparmi. Chi aveva diversificato ha perso una piccola percentuale. Chi non l'aveva fatto ha perso tutto.
+  </div>
+
+  <p>La diversificazione non elimina il rischio — il mercato intero può scendere — ma elimina il rischio di perdere tutto a causa di un singolo errore o di una singola azienda sfortunata.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=Wv0pJh8oj_8" target="_blank">The case for index fund investing — Ben Felix</a>
+      <div class="video-channel">Ben Felix (Common Sense Investing) · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="section" id="s8">
+  <div class="section-number">8</div>
+  <h3>Come si compra un'azione — la parte pratica</h3>
+  <p>Comprare un'azione su Saxo (o su qualsiasi piattaforma) è un processo semplice, ma ci sono alcuni termini da conoscere.</p>
+  <p>Quando cerchi un titolo vedrai due prezzi vicini: il <em>bid</em> (il prezzo che qualcuno è disposto a pagare per comprare) e l'<em>ask</em> (il prezzo a cui qualcuno è disposto a vendere). La differenza tra i due si chiama <em>spread</em>. Per le azioni molto scambiate lo spread è minuscolo; per quelle meno scambiate può essere più grande.</p>
+
+  <div class="concetto-chiave">
+    <strong>Due tipi di ordine:</strong><br>
+    <em>Ordine a mercato:</em> compri subito al miglior prezzo disponibile. Semplice, ma non sai esattamente quanto pagherai.<br>
+    <em>Ordine limite:</em> dici "compro solo se il prezzo è uguale o inferiore a X". Hai il controllo del prezzo, ma l'ordine potrebbe non essere eseguito se il prezzo non arriva mai lì.
+  </div>
+
+  <div class="attivita">
+    <strong>Momento pratico:</strong> Questo è il momento di fare l'acquisto vero. Scegli i tuoi titoli, inserisci l'ordine e premi il pulsante. Da oggi sei un investitore.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=lNdOtlpmH5U" target="_blank">Stock Market Order Types Explained — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ PARTE 2 ── -->
+<div class="quiz-wrapper" id="quiz2">
+  <h3>🧪 Quiz — Parte 2</h3>
+
+  <div class="quiz-question">
+    <p>1. Qual è la differenza principale tra un'azione singola e un ETF?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q2_1" value="a"> L'ETF costa sempre di più</label></li>
+      <li><label><input type="radio" name="q2_1" value="b"> L'azione singola è un pezzo di un'azienda, l'ETF è un cestino di molte aziende</label></li>
+      <li><label><input type="radio" name="q2_1" value="c"> Non c'è nessuna differenza, sono la stessa cosa</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. A cosa serve la diversificazione?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q2_2" value="a"> A guadagnare di più</label></li>
+      <li><label><input type="radio" name="q2_2" value="b"> A eliminare completamente il rischio</label></li>
+      <li><label><input type="radio" name="q2_2" value="c"> A ridurre il rischio di perdere tutto a causa di una sola azienda</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>3. Con un ordine limite a 50€, cosa succede se il prezzo dell'azione è a 52€?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q2_3" value="a"> L'ordine viene eseguito comunque a 52€</label></li>
+      <li><label><input type="radio" name="q2_3" value="b"> L'ordine resta in attesa finché il prezzo non scende a 50€ o meno</label></li>
+      <li><label><input type="radio" name="q2_3" value="c"> L'ordine viene annullato automaticamente</label></li>
+    </ul>
+  </div>
+
+  <button class="quiz-btn" onclick="checkQuiz('quiz2', {q2_1:'b', q2_2:'c', q2_3:'b'}, ['L\'ETF contiene centinaia o migliaia di azioni diverse in un unico prodotto. L\'azione singola è un investimento in una sola azienda.', 'La diversificazione non elimina il rischio (il mercato intero può scendere), ma protegge dal rischio che una singola azienda faccia crollare tutto il portafoglio.', 'L\'ordine limite dice alla piattaforma: compra solo a questo prezzo o meglio. Se il prezzo è più alto, l\'ordine aspetta.'])">Verifica le risposte</button>
+  <div class="quiz-result" id="quiz2-result"></div>
+</div>
+
+<!-- ─────────── PARTE 3 ─────────── -->
+<div class="part-header" id="p3">
+  <h2>Parte 3 — Dopo l'acquisto</h2>
+  <p>Cosa aspettarsi, come interpretare le oscillazioni, e gli errori da evitare.</p>
+</div>
+
+<!-- 9 -->
+<section class="section" id="s9">
+  <div class="section-number">9</div>
+  <h3>Perché i prezzi oscillano e perché è normale</h3>
+  <p>Dopo l'acquisto, vedrai il valore del tuo portafoglio cambiare ogni giorno — a volte in positivo, a volte in negativo. Questo è assolutamente normale. Le oscillazioni fanno parte del gioco e sono il "prezzo da pagare" per avere rendimenti più alti di un conto in banca.</p>
+  <p>Se le azioni fossero stabili come un conto di risparmio, renderebbero come un conto di risparmio: quasi nulla. Oscillano proprio <em>perché</em> rendono di più. Il rischio e il rendimento sono inseparabili.</p>
+
+  <div class="highlight">
+    <strong>I numeri della storia:</strong> Negli ultimi 100 anni, il mercato azionario americano ha reso in media circa il 10% all'anno. Ma in quei 100 anni ci sono stati crolli del 30%, del 50% e persino dell'80%. Chi ha resistito senza vendere ha sempre recuperato e guadagnato. Chi ha venduto nel panico ha trasformato una perdita temporanea in una perdita definitiva.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=W1aJjkDnINI" target="_blank">The Psychology of Money — Riassunto animato — The Swedish Investor</a>
+      <div class="video-channel">The Swedish Investor · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="section" id="s10">
+  <div class="section-number">10</div>
+  <h3>La differenza tra rischio e volatilità</h3>
+  <p>Molte persone confondono queste due cose, ma sono molto diverse.</p>
+  <p>La <em>volatilità</em> è il fatto che il prezzo va su e giù nel breve periodo. È fastidiosa ma non pericolosa, a patto che tu non venda nei momenti sbagliati.</p>
+  <p>Il <em>rischio</em> vero è la <strong>perdita permanente del capitale</strong> — perdere soldi e non recuperarli mai più. Questo succede quando un'azienda fallisce (come Enron), oppure quando vendi in perdita durante un panico e non ricompri mai.</p>
+
+  <div class="concetto-chiave">
+    <strong>L'analogia della montagna russa:</strong> La volatilità è come le salite e le discese di una montagna russa — fanno paura, ma alla fine del giro torni al punto di partenza (o più in alto). Il rischio vero è saltare dal vagone a metà discesa.
+  </div>
+
+  <p>Questa distinzione è fondamentale: ogni volta che il tuo portafoglio scende e senti l'impulso di vendere, chiediti "l'azienda è fallita o la gente ha solo paura?" Se la risposta è la seconda, non fare nulla.</p>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=_chiIIxMGl0" target="_blank">The Biggest Risk of Investing — Ben Felix</a>
+      <div class="video-channel">Ben Felix (Common Sense Investing) · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="section" id="s11">
+  <div class="section-number">11</div>
+  <h3>Gli errori tipici dell'investitore</h3>
+  <p>Anche gli adulti esperti commettono errori ricorrenti quando investono. Conoscerli in anticipo ti dà un vantaggio enorme. Ecco i tre più comuni:</p>
+
+  <div class="highlight">
+    <strong>Errore 1 — Vendere quando scende (panic selling).</strong> Il mercato crolla del 20%, hai paura di perdere tutto e vendi. Ma così trasformi una perdita <em>temporanea</em> (su carta) in una perdita <em>permanente</em> (reale). Storicamente, ogni crollo è stato seguito da una ripresa.
+  </div>
+  <div class="highlight">
+    <strong>Errore 2 — Comprare perché "tutti lo fanno" (FOMO).</strong> Un'azione è salita del 200% e tutti ne parlano. Compri perché non vuoi "restare fuori". Ma spesso arrivi quando il prezzo è già troppo alto, e paghi il conto quando ridiscende.
+  </div>
+  <div class="highlight">
+    <strong>Errore 3 — Guardare il portafoglio troppo spesso.</strong> Più guardi, più senti l'impulso di fare qualcosa. Ma in finanza, spesso la cosa migliore da fare è <em>niente</em>. Gli studi dimostrano che chi guarda il portafoglio ogni giorno prende decisioni peggiori di chi lo guarda una volta al mese.
+  </div>
+
+  <div class="attivita">
+    <strong>La nostra regola:</strong> Guardiamo il portafoglio solo una volta alla settimana, il sabato mattina. Nessun controllo durante la settimana. Se vuoi vederlo più spesso, chiediti: "perché?" Se la risposta è curiosità ansiosa, è un buon motivo per non guardare.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=Tgkf0Mb31Mw" target="_blank">Why Investors Keep Losing Money — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="section" id="s12">
+  <div class="section-number">12</div>
+  <h3>I costi contano — commissioni, tasse, e ciò che puoi controllare</h3>
+  <p>In borsa ci sono molte cose che non puoi controllare: l'andamento dei mercati, le notizie, l'economia mondiale. Ma ci sono due cose che puoi controllare quasi completamente: <em>quanto paghi</em> e <em>quanto dai allo Stato in tasse</em>.</p>
+  <p>Ogni euro di commissioni è un euro in meno che lavora per te. Su 30 anni, la differenza tra pagare lo 0.1% e l'1.5% di costi annui è enorme grazie all'interesse composto: su 10'000 euro al 7%, dopo 30 anni hai circa 71'000 euro con costi dello 0.1%, ma solo 46'000 euro con costi dell'1.5%. La differenza — 25'000 euro — sono soldi regalati in commissioni.</p>
+
+  <div class="concetto-chiave">
+    <strong>La regola d'oro:</strong> Il rendimento futuro è incerto. I costi sono certi. Abbassare i costi è l'unico modo sicuro per aumentare il rendimento netto.
+  </div>
+
+  <div class="attivita">
+    <strong>Esercizio:</strong> Guarda le commissioni che hai pagato per i tuoi 3 acquisti su Saxo. Calcola quanto rappresentano in percentuale sui 1'000 euro investiti. Poi calcola quanto sarebbero state su una banca tradizionale come UBS. La differenza ti sorprenderà.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=VKqr0O4gTO4" target="_blank">The Cost of Investing — The Plain Bagel</a>
+      <div class="video-channel">The Plain Bagel · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ PARTE 3 ── -->
+<div class="quiz-wrapper" id="quiz3">
+  <h3>🧪 Quiz — Parte 3</h3>
+
+  <div class="quiz-question">
+    <p>1. Qual è la differenza tra volatilità e rischio?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q3_1" value="a"> Sono la stessa cosa</label></li>
+      <li><label><input type="radio" name="q3_1" value="b"> La volatilità è temporanea; il rischio vero è la perdita permanente del capitale</label></li>
+      <li><label><input type="radio" name="q3_1" value="c"> La volatilità è più pericolosa del rischio</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. Il tuo portafoglio scende del 15% in una settimana. Cosa fai?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q3_2" value="a"> Vendo tutto prima che scenda di più</label></li>
+      <li><label><input type="radio" name="q3_2" value="b"> Verifico se le aziende sono ancora solide; se sì, non faccio nulla</label></li>
+      <li><label><input type="radio" name="q3_2" value="c"> Compro subito il doppio perché "è a sconto"</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>3. Perché i costi di investimento sono così importanti?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q3_3" value="a"> Non sono importanti, contano solo i rendimenti</label></li>
+      <li><label><input type="radio" name="q3_3" value="b"> Perché su decenni i costi si accumulano con l'interesse composto e sottraggono molto al rendimento</label></li>
+      <li><label><input type="radio" name="q3_3" value="c"> Perché sono illegali se sono troppo alti</label></li>
+    </ul>
+  </div>
+
+  <button class="quiz-btn" onclick="checkQuiz('quiz3', {q3_1:'b', q3_2:'b', q3_3:'b'}, ['La volatilità è il movimento normale dei prezzi nel breve periodo. Il rischio è perdere soldi per sempre — per esempio vendendo nel panico o investendo in un\'azienda che fallisce.', 'La reazione giusta è verificare i fondamentali, non farsi guidare dall\'emozione. Se le aziende sono solide, la discesa è temporanea. Comprare subito il doppio (opzione C) può sembrare furbo ma è altrettanto impulsivo del vendere.', 'I costi sono l\'unica cosa certa negli investimenti. Ogni euro di commissioni è un euro in meno che lavora per te, e su 20-30 anni la differenza è enorme grazie all\'effetto dell\'interesse composto.'])">Verifica le risposte</button>
+  <div class="quiz-result" id="quiz3-result"></div>
+</div>
+
+<!-- ─────────── PARTE 4 ─────────── -->
+<div class="part-header" id="p4">
+  <h2>Parte 4 — Il metodo</h2>
+  <p>L'abitudine che fa la differenza tra un investitore e uno scommettitore.</p>
+</div>
+
+<!-- 13 -->
+<section class="section" id="s13">
+  <div class="section-number">13</div>
+  <h3>Il diario delle decisioni</h3>
+  <p>I migliori investitori del mondo hanno un'abitudine in comune: scrivono. Scrivono perché comprano, cosa si aspettano, e cosa faranno se le cose vanno male. E poi, mesi o anni dopo, rileggono quello che avevano scritto per capire dove hanno ragionato bene e dove hanno sbagliato.</p>
+  <p>Perché è così potente? Perché il nostro cervello ci inganna. Quando qualcosa va bene, ci ricordiamo di averlo "sempre saputo". Quando va male, ci ricordiamo di aver "sempre avuto dei dubbi". Questo si chiama <em>senno di poi</em> (<em>hindsight bias</em>) ed è uno dei nemici più pericolosi dell'investitore.</p>
+
+  <div class="attivita">
+    <strong>Il tuo diario — cosa scrivere per ogni acquisto:</strong><br>
+    📅 <strong>Data:</strong> quando hai comprato<br>
+    🏢 <strong>Cosa:</strong> nome dell'azienda o dell'ETF<br>
+    💰 <strong>Prezzo:</strong> quanto hai pagato<br>
+    ❓ <strong>Perché:</strong> per quale motivo hai scelto proprio questo<br>
+    📈 <strong>Aspettativa:</strong> cosa ti aspetti che succeda nei prossimi 1-5 anni<br>
+    📉 <strong>Piano di emergenza:</strong> cosa farai se scende del 30%<br>
+    🧠 <strong>Come ti senti:</strong> eccitato? nervoso? sicuro?
+  </div>
+
+  <p>Non serve un quaderno elegante — basta un foglio di carta, un file sul computer, o anche un messaggio vocale. L'importante è che le ragioni siano fissate <em>prima</em>, non dopo. Così quando rileggerai tra un anno, potrai dire onestamente: "Ho ragionato bene e ho avuto fortuna", oppure "Ho ragionato male ma mi è andata bene", oppure "Ho ragionato bene ma i risultati non sono stati buoni" — e tutte e tre le risposte ti insegnano qualcosa di diverso.</p>
+
+  <div class="concetto-chiave">
+    <strong>La lezione più profonda:</strong> Un buon investitore non è quello che ha sempre ragione. È quello che pensa bene, si prepara al peggio, e impara dai propri errori. Il diario è lo strumento per farlo.
+  </div>
+
+  <div class="video-box">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-label">Approfondimento</div>
+      <a href="https://www.youtube.com/watch?v=iDXFMwEFPqo" target="_blank">Thinking in Bets (Annie Duke) — Riassunto animato — The Swedish Investor</a>
+      <div class="video-channel">The Swedish Investor · In inglese con sottotitoli</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ PARTE 4 ── -->
+<div class="quiz-wrapper" id="quiz4">
+  <h3>🧪 Quiz — Parte 4</h3>
+
+  <div class="quiz-question">
+    <p>1. Perché è importante scrivere le ragioni di un investimento <em>prima</em> di farlo?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q4_1" value="a"> Per impressionare gli amici</label></li>
+      <li><label><input type="radio" name="q4_1" value="b"> Per evitare il senno di poi e poter valutare onestamente le proprie decisioni</label></li>
+      <li><label><input type="radio" name="q4_1" value="c"> Non serve a nulla, tanto il mercato è imprevedibile</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. Hai comprato un'azione a 50€ perché credevi che l'azienda fosse sottovalutata. Ora è a 35€. Cosa fai?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q4_2" value="a"> Vendo e ammetto la sconfitta</label></li>
+      <li><label><input type="radio" name="q4_2" value="b"> Rileggo le ragioni nel mio diario: se le ragioni sono ancora valide, tengo; se le ragioni sono cambiate, riconsidero</label></li>
+      <li><label><input type="radio" name="q4_2" value="c"> Compro ancora per abbassare il prezzo medio</label></li>
+    </ul>
+  </div>
+
+  <div class="quiz-question">
+    <p>3. Qual è la qualità più importante di un buon investitore?</p>
+    <ul class="quiz-options">
+      <li><label><input type="radio" name="q4_3" value="a"> Essere molto intelligente</label></li>
+      <li><label><input type="radio" name="q4_3" value="b"> Avere molta fortuna</label></li>
+      <li><label><input type="radio" name="q4_3" value="c"> Pazienza, disciplina, e capacità di imparare dai propri errori</label></li>
+    </ul>
+  </div>
+
+  <button class="quiz-btn" onclick="checkQuiz('quiz4', {q4_1:'b', q4_2:'b', q4_3:'c'}, ['Il senno di poi ci fa credere di aver &quot;sempre saputo&quot; come sarebbe andata. Scrivere prima ci obbliga a essere onesti con noi stessi e ci permette di migliorare davvero.', 'Il diario ti aiuta proprio in questi momenti: se le ragioni originali sono ancora valide, il calo di prezzo non è un motivo per vendere. Se le ragioni sono cambiate (l\'azienda ha problemi nuovi), allora ha senso riconsiderare.', 'L\'intelligenza aiuta, la fortuna è benvenuta, ma la pazienza e la disciplina sono ciò che distingue chi guadagna nel lungo periodo da chi perde soldi rincorrendo le mode.'])">Verifica le risposte</button>
+  <div class="quiz-result" id="quiz4-result"></div>
+</div>
+
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <p>Creato per Niccolò, con l'augurio che questi concetti ti accompagnino per tutta la vita.</p>
+  <p style="margin-top:8px;">Fonti di ispirazione: Warren Buffett, John Bogle, William Bernstein, Benjamin Graham, Annie Duke, Ben Felix, Morgan Housel.</p>
+</footer>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+function checkQuiz(quizId, correctAnswers, explanations) {
+  var wrapper = document.getElementById(quizId);
+  var resultDiv = document.getElementById(quizId + '-result');
+  var score = 0;
+  var total = Object.keys(correctAnswers).length;
+  var feedbackHTML = '';
+
+  var questionKeys = Object.keys(correctAnswers);
+  for (var i = 0; i < questionKeys.length; i++) {
+    var key = questionKeys[i];
+    var selected = wrapper.querySelector('input[name="' + key + '"]:checked');
+    var isCorrect = selected && selected.value === correctAnswers[key];
+
+    if (isCorrect) {
+      score++;
+      feedbackHTML += '<div class="feedback-item ok"><strong>Domanda ' + (i + 1) + ':</strong> Corretto! ' + explanations[i] + '</div>';
+    } else {
+      feedbackHTML += '<div class="feedback-item no"><strong>Domanda ' + (i + 1) + ':</strong> ' + (selected ? 'Non proprio.' : 'Non hai risposto.') + ' ' + explanations[i] + '</div>';
+    }
+  }
+
+  var summaryText = '';
+  var resultClass = '';
+  if (score === total) {
+    summaryText = '🎉 Perfetto! ' + score + '/' + total + ' — Hai capito i concetti chiave!';
+    resultClass = 'correct';
+  } else if (score >= Math.ceil(total / 2)) {
+    summaryText = '👍 Bene! ' + score + '/' + total + ' — Quasi tutto giusto, rileggi i punti che hai sbagliato.';
+    resultClass = 'partial';
+  } else {
+    summaryText = '📚 ' + score + '/' + total + ' — Rileggi la sezione e riprova. Sbagliare è il primo passo per imparare!';
+    resultClass = 'wrong';
+  }
+
+  resultDiv.className = 'quiz-result ' + resultClass;
+  resultDiv.innerHTML = '<strong>' + summaryText + '</strong><br><br>' + feedbackHTML;
+  resultDiv.style.display = 'block';
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
